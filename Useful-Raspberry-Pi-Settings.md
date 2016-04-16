@@ -1,5 +1,19 @@
 # Raspberry Pi Settings
 
+### UCL Eduroam on raspberry pi
+add this to `/etc/wpa_supplicant/wpa_supplicant.conf`
+```
+network = {
+ssid="eduroam"
+key_mgmt=WPA-EAP IEEE8021X
+eap=PEAP
+identity="#####@ucl.ac.uk"
+anonymous_identity="anonymous@ucl.ac.uk"
+password="#######"
+priority=22357
+proactive_key_caching=1
+} ```
+and change line in `/etc/network/interfaces` for wlan0 from `wpa-conf` to `wpa-roam`
 ### Terminal Shortcut 
 This is useful for debugging, as we need to have gui running and pygame normally hides everything.
 
