@@ -32,7 +32,7 @@ from [here](https://katescomputingcapers.wordpress.com/2012/11/06/keyboard-short
 ``` 
 
 ### Better Python Editor
-I used `idlex` as it added more functionality but was still lightweight enough for the Pi. This is very useful for correcting tab errors (not mine!)
+I used `idlex` as it added more functionality but was still lightweight enough for the Pi. This is very useful for correcting tab errors (not mine!).
 Can be installed through pip `sudo pip install idlex', and run from terminal `sudo idlex &`
 
 
