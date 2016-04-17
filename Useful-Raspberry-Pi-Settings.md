@@ -35,4 +35,15 @@ from [here](https://katescomputingcapers.wordpress.com/2012/11/06/keyboard-short
 I used `idlex` as it added more functionality but was still lightweight enough for the Pi. This is very useful for correcting tab errors (not mine!).
 Can be installed through pip `sudo pip install idlex', and run from terminal `sudo idlex &`
 
+### Stop Screen Blanking
+useful guide [here](https://raspberrypi.stackexchange.com/questions/752/how-do-i-prevent-the-screen-from-going-blank)
 
+`apt-get install x11-xserver-utils`
+open pr create `~/.xinitrc` file and enter:
+```
+xset s off         # don't activate screensaver
+xset -dpms         # disable DPMS (Energy Star) features.
+xset s noblank     # don't blank the video device
+
+exec /etc/alternatives/x-session-manager      # start lxde
+```
