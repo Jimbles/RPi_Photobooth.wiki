@@ -51,7 +51,6 @@ below did **not** work for raspbian jessie.
 ~~`apt-get install x11-xserver-utils`~~
 ~~open or create `~/.xinitrc` file and enter:~~
 
-
 ### LCD Screen Setup
 I got a waveshare 7" screen from amazon, setup guide [here](http://www.waveshare.com/wiki/7inch_HDMI_LCD_(C)_(Firmware_Rev_2.1)_User_Manual). I dont seem to be able to get touch screen working on it but I dont need it for this. To set it up, add the following to `\boot\config.txt`. You need an adequate power supply for this, I am using RPi3 official one.
 
@@ -62,3 +61,10 @@ hdmi_mode=1
 hdmi_mode=87
 hdmi_cvt 1024 600 60 6 0 0 0
 ```
+
+### Schedule dropbox checking task
+The dropbox folder is checked every 10 minutes by adding a chron task via the command `crontab -e`
+Add the following line at the bottom of the list, has to be full paths
+```*/10 * * * * sudo python /home/pi/RPi_Photobooth/dropboxsync.py -d```
+
+
