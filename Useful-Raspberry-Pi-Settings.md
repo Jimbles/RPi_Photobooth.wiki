@@ -35,11 +35,24 @@ from [here](https://katescomputingcapers.wordpress.com/2012/11/06/keyboard-short
 I used `idlex` as it added more functionality but was still lightweight enough for the Pi. This is very useful for correcting tab errors (not mine!).
 Can be installed through pip `sudo pip install idlex', and run from terminal `sudo idlex &`
 
-### Stop Screen Blanking
-useful guide [here](https://raspberrypi.stackexchange.com/questions/752/how-do-i-prevent-the-screen-from-going-blank)
+### Stop Screen Blanking - Raspbian Jessie
 
-`apt-get install x11-xserver-utils`
-open pr create `~/.xinitrc` file and enter:
+Useful guide [here](http://www.geeks3d.com/hacklab/20160108/how-to-disable-the-blank-screen-on-raspberry-pi-raspbian/).
+
+Add the following to `nano /etc/lightdm/lightdm.conf` in the `[SeatDefaults]` section:
+
+```
+[SeatDefaults]
+xserver-command=X -s 0 -dpms
+
+
+```
+
+below did not work for raspbian jessie.
+~~useful guide [here](https://raspberrypi.stackexchange.com/questions/752/how-do-i-prevent-the-screen-from-going-blank)~~
+
+~~`apt-get install x11-xserver-utils`~~
+~~open or create `~/.xinitrc` file and enter:~~
 ```
 xset s off         # don't activate screensaver
 xset -dpms         # disable DPMS (Energy Star) features.
