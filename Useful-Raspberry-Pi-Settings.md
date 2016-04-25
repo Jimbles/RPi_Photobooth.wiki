@@ -44,22 +44,13 @@ Add the following to `nano /etc/lightdm/lightdm.conf` in the `[SeatDefaults]` se
 ```
 [SeatDefaults]
 xserver-command=X -s 0 -dpms
-
-
 ```
 
-below did not work for raspbian jessie.
+below did **not** work for raspbian jessie.
 ~~useful guide [here](https://raspberrypi.stackexchange.com/questions/752/how-do-i-prevent-the-screen-from-going-blank)~~
-
 ~~`apt-get install x11-xserver-utils`~~
 ~~open or create `~/.xinitrc` file and enter:~~
-```
-xset s off         # don't activate screensaver
-xset -dpms         # disable DPMS (Energy Star) features.
-xset s noblank     # don't blank the video device
 
-exec /etc/alternatives/x-session-manager      # start lxde
-```
 
 ### LCD Screen Setup
 I got a waveshare 7" screen from amazon, setup guide [here](http://www.waveshare.com/wiki/7inch_HDMI_LCD_(C)_(Firmware_Rev_2.1)_User_Manual). I dont seem to be able to get touch screen working on it but I dont need it for this. To set it up, add the following to `\boot\config.txt`. You need an adequate power supply for this, I am using RPi3 official one.
