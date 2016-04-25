@@ -64,7 +64,7 @@ hdmi_cvt 1024 600 60 6 0 0 0
 
 ### Schedule dropbox checking task
 The dropbox folder is checked every 10 minutes by adding a chron task via the command `crontab -e`
-Add the following line at the bottom of the list, has to be full paths
+Add the following line at the bottom of the list, has to be full paths.
 ```*/10 * * * * sudo python /home/pi/RPi_Photobooth/dropboxsync.py -d```
 
 
