@@ -69,4 +69,12 @@ Add the following line at the bottom of the list, has to be full paths.
 */10 * * * * sudo python /home/pi/RPi_Photobooth/dropboxsync.py -d
 ```
 
+### startup script
+Based on useful script [here](http://www.raspberry-projects.com/pi/pi-operating-systems/raspbian/auto-running-programs).
 
+Created launcher script `launcher.sh` which (after waiting a bit to ensure system ready), starts the photobooth whilst logging to a text file with tee. add following line to `/etc/rc.local` *before* the `exit 0` line
+
+```
+# Auto photobooth
+sudo /home/pi/RPi_photobooth/launcher.sh &
+```
